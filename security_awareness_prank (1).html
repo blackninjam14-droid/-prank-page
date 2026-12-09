@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فحص أمني تجريبي</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#090d16;color:#f4f7fb;font-family:Tahoma,Arial,sans-serif;padding:22px}
+  .panel{width:min(100%,460px);background:#111a2a;border:1px solid #26344d;border-radius:22px;padding:28px 22px;text-align:center;box-shadow:0 20px 60px #0008}
+  .symbol{font-size:48px;margin-bottom:12px}
+  h1{font-size:25px;margin:10px 0 12px}
+  p{color:#b9c5d8;line-height:1.9;margin:10px 0}
+  .bar{height:9px;background:#26344d;border-radius:20px;overflow:hidden;margin:24px 0 12px}
+  .fill{height:100%;width:0;background:#39b6a3;border-radius:20px;transition:width .25s}
+  .status{font-size:14px;color:#9fb0c9;min-height:26px}
+  .hidden{display:none}
+  .alert{color:#ff6262}
+  .button{border:0;border-radius:12px;padding:13px 20px;background:#39b6a3;color:#061411;font-weight:bold;font-size:16px;margin-top:14px;cursor:pointer}
+  .tag{display:inline-block;border:1px solid #2c8e7f;color:#72ddc9;border-radius:30px;padding:7px 13px;font-size:13px;margin-top:12px}
+  .fine{font-size:12px;color:#8291a8;margin-top:20px}
+</style>
+</head>
+<body>
+<main class="panel">
+  <section id="scan">
+    <div class="symbol">◈</div>
+    <h1>جاري فحص أمان الجهاز</h1>
+    <p>يرجى الانتظار… يتم تنفيذ فحص توضيحي لمحاكاة رسائل التحذير الأمنية.</p>
+    <div class="bar"><div class="fill" id="fill"></div></div>
+    <div class="status" id="status">تهيئة الفحص...</div>
+  </section>
+  <section id="result" class="hidden">
+    <div class="symbol alert">⚠</div>
+    <h1 class="alert">تم اختراق جهازك بنجاح!</h1>
+    <p>تم عرض رسالة تحذيرية تجريبية ضمن محاكاة توعوية.</p>
+    <div class="tag">محاكاة توعوية فقط</div>
+    <p style="margin-top:22px;color:#f4f7fb">اطمئن، لم يتم اختراق جهازك أو الوصول إلى أي بيانات أو إرسال أي معلومات.</p>
+    <p>الهدف هو التوعية بمخاطر الروابط الوهمية وأساليب الابتزاز الإلكتروني.</p>
+    <button class="button" onclick="location.reload()">إعادة التجربة</button>
+  </section>
+  <div class="fine">تجربة تعليمية — لا تجمع بيانات ولا تطلب أي صلاحيات</div>
+</main>
+<script>
+const messages=["تهيئة الفحص...","التحقق من الاتصال...","فحص تجريبي للروابط...","إكمال المحاكاة..."];
+let step=0;
+const fill=document.getElementById('fill');
+const status=document.getElementById('status');
+const timer=setInterval(()=>{
+  step++;
+  fill.style.width=(step*25)+'%';
+  status.textContent=messages[Math.min(step,messages.length-1)];
+  if(step>=4){
+    clearInterval(timer);
+    document.getElementById('scan').classList.add('hidden');
+    document.getElementById('result').classList.remove('hidden');
+  }
+},1250);
+</script>
+</body>
+</html>
